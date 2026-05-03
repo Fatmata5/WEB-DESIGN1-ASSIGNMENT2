@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AgriLink Salone | Digital Public Good for Sierra Leone</title>
+  <style>
+    /* ---------- GLOBAL RESET & TYPOGRAPHY ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Tahoma', 'Segoe UI', sans-serif;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #1e2a2e;
+      background: #fefcf5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- HEADER / NAVIGATION (sticky + mobile friendly) ---------- */
+    header {
+      background: #1b4332;
+      color: white;
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: bold;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: #f4a261;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links li a:hover {
+      border-bottom-color: #f4a261;
+      color: #f4a261;
+    }
+
+    /* mobile toggle button */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+      cursor: pointer;
+      margin-left: 1rem;
+    }
+
+    /* ---------- BUTTONS (functional & descriptive) ---------- */
+    .btn {
+      display: inline-block;
+      background: #f4a261;
+      color: #1e2a2e;
+      padding: 12px 28px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 40px;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .btn:hover {
+      background: #e76f51;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #f4a261;
+      color: #f4a261;
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: #f4a261;
+      color: #1e2a2e;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      background: linear-gradient(115deg, #1e3a2f 0%, #2d6a4f 100%);
+      color: white;
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      opacity: 0.95;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- SECTIONS (functional cards + detailed descriptions) ---------- */
+    section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      margin-bottom: 2rem;
+      color: #1b4332;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: #f4a261;
+      margin: 12px auto 0;
+      border-radius: 4px;
+    }
+
+    .card-grid {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 28px 22px;
+      flex: 1;
+      min-width: 250px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s;
+      text-align: center;
+      border: 1px solid #e9ecef;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin: 15px 0 12px;
+      color: #2d6a4f;
+    }
+
+    .card p {
+      color: #2d3e3b;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .card .btn-sm {
+      margin-top: 8px;
+      padding: 8px 18px;
+      font-size: 0.8rem;
+      background: #2d6a4f;
+      color: white;
+    }
+
+    .card .btn-sm:hover {
+      background: #1b4332;
+    }
+
+    /* ---------- WEATHER ALERT SECTION (special functional block) ---------- */
+    .alert-section {
+      background: #e9f5ef;
+      border-radius: 48px;
+      margin: 20px auto;
+      padding: 40px 30px;
+      text-align: center;
+    }
+
+    .alert-section h3 {
+      font-size: 1.8rem;
+      color: #1b4332;
+    }
+
+    .alert-desc {
+      max-width: 600px;
+      margin: 15px auto 25px;
+      font-size: 1rem;
+    }
+
+    .inline-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    /* ---------- CONTACT & FOOTER ---------- */
+    .contact-info {
+      background: #1e2a2e;
+      color: #ddd;
+      padding: 40px 0 20px;
+      text-align: center;
+    }
+
+    .contact-details {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .contact-details div {
+      background: #2d3e3b;
+      padding: 10px 24px;
+      border-radius: 60px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #0f1e1a;
+      color: #aaa;
+      text-align: center;
+      padding: 24px 0;
+      font-size: 0.8rem;
+    }
+
+    /* ---------- RESPONSIVE (tablet + mobile) ---------- */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #1b4332;
+        padding: 20px;
+        gap: 1rem;
+        border-radius: 20px;
+        margin-top: 10px;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .header-flex {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-wrapper {
+        width: 100%;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .section-title {
+        font-size: 1.6rem;
+      }
+      .card-grid {
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 18px;
+      }
+      .card {
+        min-width: 100%;
+      }
+      .btn, .hero-buttons .btn {
+        width: 100%;
+        text-align: center;
+      }
+      .hero-buttons {
+        flex-direction: column;
+      }
+      .inline-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      body {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-flex">
+    <div class="logo">AgriLink <span>Salone</span></div>
+    <div class="nav-wrapper">
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      <ul class="nav-links" id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#marketSection">Market Prices</a></li>
+        <li><a href="#weatherSection">Weather Forecast</a></li>
+        <li><a href="#expertSection">Expert Tips</a></li>
+        <li><a href="#contactFooter">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero section with functional buttons (each scrolls & has description) -->
+  <section id="home">
+    <div class="hero">
+      <div class="container">
+        <h1>🌾 Know the market. Beat the rain.</h1>
+        <p>Real-time farm alerts, weather forecasts, and fair prices — a digital public good for Sierra Leone’s smallholder farmers. Every button below delivers immediate value.</p>
+        <div class="hero-buttons">
+          <a href="#marketPricesDetail" class="btn">📊 Explore Market Prices →</a>
+          <a href="#weatherAlertWidget" class="btn">⛅ Live Weather Forecast →</a>
+          <a href="#expertAdvice" class="btn">🌿 Get Expert Farming Tips →</a>
+        </div>
+        <p style="margin-top: 1.5rem; font-size: 0.85rem;">⬇️ Click any button — detailed info & actionable alerts below ⬇️</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET PRICES SECTION (detailed + functional button inside) -->
+  <section id="marketSection">
+    <div class="container">
+      <h2 class="section-title" id="marketPricesDetail">📈 Live Market Prices – Sierra Leone</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">🍚</div>
+          <h3>Freetown - Rice (50kg)</h3>
+          <p><strong>Current price: NLe 425</strong> (⬆️ +2% from yesterday). Fair trade certified. Updated hourly.</p>
+          <button class="btn-sm" id="priceRiceBtn">🔔 Get price alert</button>
+          <p id="riceAlertMsg" style="font-size:10px; margin-top:8px; color:#2d6a4f;"></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🍠</div>
+          <h3>Bo - Cassava (per kg)</h3>
+          <p><strong>Current price: NLe 20</strong> (stable). High demand from local processors.</p>
+          <button class="btn-sm" id="priceCassavaBtn">🔔 Subscribe to updates</button>
+          <p id="cassavaAlertMsg" style="font-size:10px; margin-top:8px; color:#2d6a4f;"></p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🥬</div>
+          <h3>Makeni - Vegetables (bundle)</h3>
+          <p><strong>Current price: NLe 8.50</strong> (⬇️ -5% good for buyers). Fresh harvest season.</p>
+          <button class="btn-sm" id="priceVegBtn">📉 Track vegetable prices</button>
+          <p id="vegAlertMsg" style="font-size:10px; margin-top:8px;"></p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 30px;">
+        <a href="#contactFooter" class="btn-outline btn">📞 Contact market agent for bulk prices</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEATHER FORECAST SECTION + interactive functional buttons -->
+  <section id="weatherSection">
+    <div class="container">
+      <div class="alert-section" id="weatherAlertWidget">
+        <h3>⛅ 5-Day Weather Forecast – Rural Sierra Leone</h3>
+        <div class="alert-desc">
+          <p>📍 Regions: Port Loko, Kenema, Kailahun, Bombali. Get actionable farming advice based on real-time patterns.</p>
+        </div>
+        <div class="inline-buttons">
+          <button id="todayWeatherBtn" class="btn">🌦️ Today's Forecast</button>
+          <button id="weeklyRiskBtn" class="btn">⚠️ Flood / Drought Risk</button>
+          <button id="sprayAdvisoryBtn" class="btn">🌿 Spraying Advisory</button>
+        </div>
+        <!-- dynamic message area for weather details -->
+        <div id="weatherResult" style="margin-top: 28px; background: white; border-radius: 32px; padding: 20px; color: #1e2a2e; font-weight: 500; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+          <p>✨ Click any weather button above — detailed guidance appears here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERT TIPS SECTION (fully functional with interactive buttons & descriptions) -->
+  <section id="expertSection">
+    <div class="container">
+      <h2 class="section-title" id="expertAdvice">🌱 Expert Farming Tips & Advisory</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">🌽</div>
+          <h3>Soil Health</h3>
+          <p>Improve yields with organic composting. Free testing locations in Bo & Kenema.</p>
+          <button id="soilTipBtn" class="btn-sm">📘 Read full tip</button>
+          <div id="soilTipDetail" style="margin-top: 12px; font-size: 11px; background:#f0f2ea; padding:8px; border-radius:16px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🐞</div>
+          <h3>Pest Control</h3>
+          <p>Integrated pest management reduces pesticides. Neem-based solutions recommended.</p>
+          <button id="pestTipBtn" class="btn-sm">🌿 Natural remedy details</button>
+          <div id="pestTipDetail" style="margin-top: 12px; font-size: 11px; background:#f0f2ea; padding:8px; border-radius:16px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">💧</div>
+          <h3>Water Saving</h3>
+          <p>Drip irrigation & rainwater harvesting — grants available for cooperatives.</p>
+          <button id="waterTipBtn" class="btn-sm">💧 Implementation guide</button>
+          <div id="waterTipDetail" style="margin-top: 12px; font-size: 11px; background:#f0f2ea; padding:8px; border-radius:16px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- dedicated functional call to contact & footer -->
+  <div id="contactFooter" class="contact-info">
+    <div class="container">
+      <h3 style="color: #f4a261;">📞 Connect with AgriLink Salone</h3>
+      <div class="contact-details">
+        <div>📞 Hotline: +232 76 349012</div>
+        <div>📧 support@agrilink.sl</div>
+        <div>📍 Freetown | Bo | Makeni</div>
+      </div>
+      <button id="requestCallbackBtn" class="btn" style="background:#f4a261; margin-top: 10px;">📞 Request free callback (farmer support)</button>
+      <p id="callbackMsg" style="margin-top: 15px; font-size: 0.8rem; color: #ddd;"></p>
+    </div>
+  </div>
+  <footer>
+    <div class="container">
+      <p>🇸🇱 A Digital Public Good supporting SDG 1 (No Poverty), SDG 2 (Zero Hunger), SDG 9 (Innovation), SDG 13 (Climate Action)</p>
+      <p>© 2026 AgriLink Salone — Open source, free for all farmers in Sierra Leone</p>
+    </div>
+  </footer>
+</main>
+
+<!-- JAVASCRIPT: ALL BUTTONS FUNCTIONAL + DESCRIPTIVE TEXT UPDATE -->
+<script>
+  (function() {
+    // ----- 1) MOBILE MENU TOGGLE -----
+    const toggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if(toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('show');
+      });
+    }
+
+    // ----- 2) MARKET PRICES BUTTONS (descriptive feedback) -----
+    const riceBtn = document.getElementById('priceRiceBtn');
+    const riceMsg = document.getElementById('riceAlertMsg');
+    if(riceBtn) {
+      riceBtn.addEventListener('click', () => {
+        riceMsg.innerText = '✅ Alert set! You will receive SMS when rice price drops below NLe 400 or spikes > NLe 450.';
+        setTimeout(() => { riceMsg.innerText = ''; }, 3500);
+      });
+    }
+    const cassavaBtn = document.getElementById('priceCassavaBtn');
+    const cassavaMsg = document.getElementById('cassavaAlertMsg');
+    if(cassavaBtn) {
+      cassavaBtn.addEventListener('click', () => {
+        cassavaMsg.innerText = '📲 You’ve subscribed to weekly cassava market report (Bo region). First update tomorrow 8 AM.';
+        setTimeout(() => { cassavaMsg.innerText = ''; }, 3800);
+      });
+    }
+    const vegBtn = document.getElementById('priceVegBtn');
+    const vegMsg = document.getElementById('vegAlertMsg');
+    if(vegBtn) {
+      vegBtn.addEventListener('click', () => {
+        vegMsg.innerHTML = '📉 Vegetable price tracker activated. 15% discount for cooperative buyers in Makeni this week.';
+        setTimeout(() => { vegMsg.innerHTML = ''; }, 3500);
+      });
+    }
+
+    // ----- 3) WEATHER BUTTONS (dynamic descriptive content)-----
+    const weatherResultDiv = document.getElementById('weatherResult');
+    const todayBtn = document.getElementById('todayWeatherBtn');
+    const riskBtn = document.getElementById('weeklyRiskBtn');
+    const sprayBtn = document.getElementById('sprayAdvisoryBtn');
+
+    function setWeatherMessage(message, isSuccess = true) {
+      if(weatherResultDiv) {
+        weatherResultDiv.innerHTML = `<div style="background:#fef9e6; border-left: 5px solid #f4a261; padding: 14px; border-radius: 24px;">🌍 ${message}</div>`;
+      }
+    }
+
+    if(todayBtn) {
+      todayBtn.addEventListener('click', () => {
+        setWeatherMessage(`☀️ TODAY'S FORECAST (Port Loko & Bombali): Morning showers (20% chance), afternoon sun. Max 31°C, humidity 68%. Ideal for transplanting rice. Evening light breeze.`);
+      });
+    }
+    if(riskBtn) {
+      riskBtn.addEventListener('click', () => {
+        setWeatherMessage(`⚠️ FLOOD/DROUGHT RISK: Low flood risk in lowlands of Kailahun. Moderate dry spell expected next week in Kenema. Use mulch to retain moisture. No extreme drought alert.`);
+      });
+    }
+    if(sprayBtn) {
+      sprayBtn.addEventListener('click', () => {
+        setWeatherMessage(`🌿 SPRAYING ADVISORY: Light wind expected tomorrow morning. Best time: 6AM - 9AM. Avoid spraying during high heat (12PM-3PM). Organic neem oil recommended for pest control.`);
+      });
+    }
+
+    // ----- 4) EXPERT TIPS BUTTONS (full descriptions each click)-----
+    const soilBtn = document.getElementById('soilTipBtn');
+    const soilDetail = document.getElementById('soilTipDetail');
+    if(soilBtn) {
+      soilBtn.addEventListener('click', () => {
+        soilDetail.innerHTML = `🌾 Organic composting detailed guide: Mix cassava peels, poultry manure, and dry leaves. Ratio 3:1:2. Apply 2 months before planting. Free testing at Njala University extension office.`;
+      });
+    }
+    const pestBtn = document.getElementById('pestTipBtn');
+    const pestDetail = document.getElementById('pestTipDetail');
+    if(pestBtn) {
+      pestBtn.addEventListener('click', () => {
+        pestDetail.innerHTML = `🐛 Natural pest control: Neem leaf spray - soak 2kg neem leaves in 10L water for 24h, filter and add liquid soap. Effective against fall armyworm. Reapply after rain.`;
+      });
+    }
+    const waterBtn = document.getElementById('waterTipBtn');
+    const waterDetail = document.getElementById('waterTipDetail');
+    if(waterBtn) {
+      waterBtn.addEventListener('click', () => {
+        waterDetail.innerHTML = `💧 Low-cost drip irrigation: Use recycled bottles with small holes buried near roots. For grants, contact Ministry of Agriculture — 20+ cooperatives funded in 2025.`;
+      });
+    }
+
+    // ----- 5) CALLBACK BUTTON in contact section -----
+    const callbackBtn = document.getElementById('requestCallbackBtn');
+    const callbackMsgSpan = document.getElementById('callbackMsg');
+    if(callbackBtn) {
+      callbackBtn.addEventListener('click', () => {
+        callbackMsgSpan.innerHTML = `✅ Callback requested! An AgriLink agent will contact you within 2 hours (Monday-Saturday, 8AM - 5PM). Free of charge.`;
+        setTimeout(() => {
+          callbackMsgSpan.innerHTML = '';
+        }, 5000);
+      });
+    }
+
+    // ----- additional functionality for hero buttons that link to sections already (smooth behavior ensured) -----
+    // smooth scroll for all anchor links only for better UX
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if(targetId === "#" || targetId === "") return;
+        const targetElement = document.querySelector(targetId);
+        if(targetElement) {
+          e.preventDefault();
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // extra description for the main weather widget initial remains
+    // also make "Live Weather Forecast" in hero links directly to weatherSection smooth
+    const weatherHeroLink = document.querySelector('a[href="#weatherAlertWidget"]');
+    if(weatherHeroLink) {
+      weatherHeroLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('weatherSection').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+  })();
+</script>
+</body>
+</html>
